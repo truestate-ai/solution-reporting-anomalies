@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "reporting-anomalies",
+  "name": "Recurring report and anomaly checks",
+  "summary": "Produce a repeatable latest-period report with robust, explicitly defined anomaly thresholds for each segment.",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "category": "Monitoring and reporting",
+  "files": [
+    "README.md",
+    "LICENSE",
+    "run.py",
+    "sample.csv",
+    "test_run.py",
+    "serve.py",
+    "deploy.py",
+    "Dockerfile",
+    "verification.json"
+  ],
+  "commands": {
+    "run": "python3 run.py --input sample.csv --output-dir output",
+    "test": "python3 -m unittest -v test_run.py",
+    "deploy": "python3 deploy.py --execute"
+  },
+  "requirements": {
+    "python": ">=3.12",
+    "sample_requires_network": false
+  },
+  "publication": {
+    "approved": true,
+    "data": "synthetic"
+  },
+  "readiness": {
+    "local_sample": "passed",
+    "production_validation": false,
+    "cloud_deployment": "assisted_not_live_qualified",
+    "known_answer_tests": "passed"
+  },
+  "outputs": [
+    "analysis.json",
+    "report.md",
+    "provenance.json"
+  ],
+  "origin": {
+    "publisher": "TrueState",
+    "kind": "original",
+    "canonical": "https://cloud.truestate.io/solutions/reporting-anomalies/",
+    "git_commit": null
+  },
+  "inputs": [
+    {
+      "path": "sample.csv",
+      "format": "csv",
+      "data_origin": "synthetic",
+      "columns": [
+        "date",
+        "segment",
+        "value"
+      ],
+      "contract": "README.md#data-contract"
+    }
+  ],
+  "checks": {
+    "command": "python3 -m unittest -v test_run.py",
+    "receipt": "verification.json",
+    "scope": "Bundled synthetic sample and known-answer checks; no production qualification."
+  }
+}
